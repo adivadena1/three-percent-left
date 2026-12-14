@@ -15,6 +15,8 @@ LINE = (
 def main() -> None:
     assert len(LINE.split()) <= 25, "brief limit is 25 words"
     assert 1 <= len(LINE.encode("utf-8")) <= 200, "gate is 1-200 UTF-8 chars"
+    assert "\n" not in LINE and LINE.endswith("."), "one sentence, one line"
+    assert LINE.count(".") == 1, "exactly one sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
